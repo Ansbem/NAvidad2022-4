@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1812">
+<title>Feliz Navidad</title>
+<style>
+/* El tamaño de letra escala con la pantalla para que el arte ASCII conserve su forma (38 columnas caben desde ~320px). */
+:root{--fs:clamp(10px,3.9vw,16px);--bg:#0d1812;--cream:#ecdfc3;--gold:#e8c170;--red:#e06a5e;--pine:#7fb58b;--wood:#a8764a}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{min-height:100dvh;font:var(--fs)/1.3 ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Liberation Mono","Courier New",monospace;font-variant-ligatures:none;color:var(--cream);background:radial-gradient(90% 70% at 50% 0%,#17382a,var(--bg) 70%) fixed;overflow-x:hidden;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+b{font-weight:400}
+main{position:relative;z-index:1}
+.art{display:block;width:max-content;max-width:100%;margin:0 auto;overflow-x:auto;white-space:pre;font:inherit;line-height:1.2;scrollbar-width:thin;text-shadow:0 0 12px rgba(232,193,112,.12)}
+
+/* nieve ASCII */
+.snow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.snow span{position:absolute;top:-6vh;color:#dfe9e2;animation:fall linear infinite,sway ease-in-out infinite alternate}
+@keyframes fall{to{transform:translateY(112vh)}}
+@keyframes sway{from{margin-left:-14px}to{margin-left:14px}}
+
+/* sobre */
+.intro{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem;padding:1rem .6rem;transition:opacity .7s}
+.intro.out{opacity:0;pointer-events:none}
+.env{cursor:pointer;outline:none;max-width:100%;padding:.4rem}
+.env:focus-visible{outline:1px dashed var(--gold)}
+.env .art{color:var(--gold)}
+.hint{color:var(--cream);animation:bl 2.4s ease-in-out infinite;transition:opacity .4s}
+@keyframes bl{50%{opacity:.35}}
+
+/* carta */
+#letter{display:flex;flex-direction:column;align-items:center;gap:1.8rem;padding:2rem .8rem 4rem;animation:fade 1.2s both}
+@keyframes fade{from{opacity:0}}
+.tree{color:var(--pine);opacity:0;transition:opacity 1.2s}
+.tree.on{opacity:1}
+.tree .st{color:var(--gold);animation:bl 1.6s infinite}
+.tree .l{animation:bl 2.4s ease-in-out infinite}
+.tree .l0{color:var(--red)}
+.tree .l1{color:var(--gold);animation-delay:-.8s}
+.tree .l2{color:#f4ead2;animation-delay:-1.6s}
+.tree .t{color:var(--wood)}
+.banner{min-width:36ch;color:var(--gold);min-height:6.2em}
+.msg{width:100%;max-width:38ch}
+.para{max-width:38ch;margin:0 auto 1.3em;white-space:pre-wrap;line-height:1.5}
+.cur{color:var(--gold);animation:bl 1s steps(2) infinite}
+.gift,#end{width:100%;display:flex;flex-direction:column;align-items:center;gap:1.4rem}
+.gift{animation:fade 1s both}
+.coupon{color:var(--cream)}
+.coupon b{color:var(--gold)}
+.coupon.glow{text-shadow:0 0 14px rgba(232,193,112,.55);transition:text-shadow 1s}
+#end{animation:fade 1s both}
+.sign{color:var(--gold);text-align:center;min-height:1.3em}
+.extra{color:var(--gold);width:100%;max-width:38ch}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.2rem}
+.btn{font:inherit;color:var(--gold);background:none;border:0;cursor:pointer;min-height:44px;padding:.5em .7em;letter-spacing:.02em}
+.btn:hover,.btn:focus-visible{background:var(--gold);color:var(--bg);outline:none}
+#btnGift{animation:bl 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.snow{display:none}*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+
+<!-- =====================================================================
+     PERSONALIZA AQUÍ  (cambia solo el texto entre las comillas invertidas `` )
+     Nota: el arte ASCII se ajusta solo; los nombres largos se recortan o se parten en líneas.
+     ===================================================================== -->
+<script>
+window.CARTA = {
+  herName: `Saory`,            // ← EL NOMBRE DE ELLA
+  myName:  `Andres`,          // ← TU NOMBRE (firma de la carta y del vale)
+  greeting: `Feliz Navidad`,     // ← Saludo (se muestra como «Feliz Navidad, Valeria»)
+
+  // ← TEXTO DE LA CARTA: cada línea entre comillas es un párrafo. Agrega o quita los que quieras.
+  message: [
+    `Me alegra mucho que existas en mi día a día.`,
+    `No soy de escribir cartas, y pensé que además de las palabras, quedaría bien acompañarla de algo q espero te vaya a gustar.`,
+    `Gracias por tu forma de ser, por las risas y por la buena onda. Ojalá termines el año tranquila, rodeada de cariño y con muchas ganas de lo que se viene.`
+   // ``
+  ],
+
+  // ← REGALO DE STEAM (aparece en el vale ASCII)
+  giftGame: ``,       // ← Pon aquí el juego. Déjalo vacío (``) para que sea sorpresa.
+  giftSurprise: `UNA SORPRESA`,       // ← Lo que se muestra si giftGame está vacío
+  giftNote: `Te llegara directo a tu cuenta de Steam. Solo acepta el regalo y listo.`, // ← Detalles: cómo/cuándo canjearlo
+
+  // ← CIERRE
+  closingLine: `Que tengas una Navidad preciosa.`,
+  extra: `HACE CALOOORRR` // ← Nota extra (botón final). Vacío = el botón se oculta.
+};
+</script>
+<!-- ===================== FIN DE LA PERSONALIZACIÓN ===================== -->
+
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main>
+  <section class="intro" id="intro">
+    <div class="env" id="env" role="button" tabindex="0" aria-label="Abrir la carta"><pre class="art" id="envArt"></pre></div>
+    <p class="hint" id="hint">[ toca el sobre para abrirlo ]</p>
+  </section>
+
+  <section id="letter" hidden>
+    <pre class="art tree" id="tree" aria-hidden="true"></pre>
+    <pre class="art banner" id="banner"></pre>
+    <div class="msg" id="msg"></div>
+    <div class="gift" id="gift" hidden>
+      <button class="btn" id="btnGift" type="button">[ abrir mi regalo ]</button>
+      <pre class="art coupon" id="coupon" hidden></pre>
+    </div>
+    <div id="end" hidden>
+      <p class="para" id="closeLine"></p>
+      <p class="sign" id="sign"></p>
+      <p class="para extra" id="extra" hidden></p>
+      <div class="btns">
+        <button class="btn" id="btnExtra" type="button">[ nota extra ]</button>
+        <button class="btn" id="btnReplay" type="button">[ repetir ]</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const C = window.CARTA, $ = s => document.querySelector(s), sleep = ms => new Promise(r => setTimeout(r, ms));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const center = (s, w) => { s = s.slice(0, w); const l = Math.floor((w - s.length) / 2); return ' '.repeat(l) + s + ' '.repeat(w - s.length - l); };
+  const wrap = (t, w) => {
+    const out = []; let cur = '';
+    for (let word of t.split(/\s+/)) {
+      while (word.length > w) { if (cur) { out.push(cur); cur = ''; } out.push(word.slice(0, w)); word = word.slice(w); }
+      if (!word) continue;
+      if ((cur + ' ' + word).trim().length > w) { out.push(cur); cur = word; } else cur = (cur + ' ' + word).trim();
+    }
+    if (cur) out.push(cur);
+    return out.length ? out : [''];
+  };
+
+  /* ---------- Nieve ASCII ---------- */
+  for (let i = 0; i < 30; i++) {
+    const s = document.createElement('span');
+    s.textContent = ['*', '.', '+', '.', "'"][i % 5];
+    s.style.cssText = `left:${Math.random() * 100}%;font-size:${.7 + Math.random() * .7}em;opacity:${.2 + Math.random() * .45};` +
+      `animation-duration:${10 + Math.random() * 10}s,${3 + Math.random() * 3}s;animation-delay:${-Math.random() * 20}s,0s`;
+    $('#snow').appendChild(s);
+  }
+
+  /* ---------- Sobre (se dibuja sobre una cuadrícula de 36 x 14 para que todo quede alineado) ---------- */
+  const grid = () => Array.from({ length: 14 }, () => Array(36).fill(' '));
+  const put = (g, r, c, s) => { [...s].forEach((ch, i) => { if (r >= 0 && r < 14 && c + i >= 0 && c + i < 36) g[r][c + i] = ch; }); };
+  const outG = g => g.map(r => r.join('').replace(/\s+$/, '')).join('\n');
+  const LET = [' ' + '_'.repeat(26) + ' ', ...Array.from({ length: 6 }, (_, i) => '|' + (i % 2 ? ' '.repeat(26) : ('  ' + '-'.repeat(12 + (i * 3) % 9)).padEnd(26)) + '|')];
+
+  function closed() {
+    const g = grid(); put(g, 0, 1, '_'.repeat(34));
+    for (let r = 1; r < 14; r++) { put(g, r, 0, '|'); put(g, r, 35, '|'); }
+    for (let k = 0; k <= 8; k++) {
+      put(g, k + 1, 1 + 2 * k, '\\'); put(g, k + 1, 34 - 2 * k, '/');
+      if (k < 8) { put(g, k + 1, 2 + 2 * k, '_'); put(g, k + 1, 33 - 2 * k, '_'); }
+    }
+    put(g, 10, 16, '{**}');
+    const t = ('Para ' + C.herName).slice(0, 30); put(g, 11, Math.floor((36 - t.length) / 2), t);
+    put(g, 13, 1, '_'.repeat(34)); return outG(g);
+  }
+  function opened(h) {          // h < 0: solapa abierta · h >= 0: la carta sube h filas
+    const g = grid();
+    for (let r = 7; r < 14; r++) { put(g, r, 0, '|'); put(g, r, 35, '|'); }
+    put(g, 13, 1, '_'.repeat(34));
+    if (h < 0) {
+      for (let j = 0; j <= 7; j++) { put(g, j, 17 - 2 * j, '/'); put(g, j, 18 + 2 * j, '\\'); put(g, j, 16 - 2 * j, '_'); put(g, j, 19 + 2 * j, '_'); }
+      put(g, 7, 1, '_'); put(g, 7, 34, '_');
+    } else {
+      put(g, 7, 1, '_'.repeat(34));
+      for (let i = 0; i < h; i++) put(g, 7 - h + i, 4, LET[i]);
+    }
+    return outG(g);
+  }
+  const frames = [closed(), opened(-1), opened(2), opened(4), opened(7)];
+  const envArt = $('#envArt'); envArt.textContent = frames[0];
+
+  /* ---------- Árbol (19 columnas, luces que parpadean) ---------- */
+  function tree() {
+    const out = [' '.repeat(9) + '<b class="st">*</b>'];
+    for (let r = 0; r < 9; r++) {
+      let s = '';
+      for (let i = 0; i <= 2 * r; i++) s += (i * 7 + r * 5) % 8 === 0 ? `<b class="l l${(i + r) % 3}">o</b>` : '.';
+      out.push(' '.repeat(8 - r) + '/' + s + '\\');
+    }
+    out.push(' '.repeat(7) + '<b class="t">[###]</b>', ' '.repeat(7) + '<b class="t">[###]</b>');
+    return out.join('\n');
+  }
+  const banner = () => {
+    const bar = '. * '.repeat(9).trimEnd();
+    return [center(bar, 36), '', center(C.greeting + ',', 36), center(C.herName, 36), '', center(bar, 36)].join('\n');
+  };
+
+  /* ---------- Vale de regalo de Steam (38 columnas) ---------- */
+  function couponLines(game) {
+    const I = 36, L = [], perf = '(' + '- '.repeat(18) + ')';
+    const row = (s, hi) => L.push(['|' + s.slice(0, I).padEnd(I) + '|', hi]);
+    const mid = (s, hi) => row(center(s, I), hi);
+    L.push(['.' + '-'.repeat(I) + '.']);
+    mid('* TARJETA DE REGALO *'); mid('S T E A M'); L.push([perf]); row('');
+    row('  PARA  ' + C.herName); row('  DE    ' + C.myName); row('');
+    game.forEach(g => mid(g, true)); row('');
+    wrap(C.giftNote, I - 4).forEach(n => row('  ' + n)); row('');
+    L.push([perf]); mid('|| ||| | || |||| | ||| || | |||'); L.push(["'" + '-'.repeat(I) + "'"]);
+    return L;
+  }
+
+  /* ---------- Máquina de escribir ---------- */
+  let run = 0, fast = false;
+  addEventListener('pointerdown', () => { fast = true; });   // tocar la pantalla acelera el texto
+  const follow = () => { const d = document.documentElement; if (innerHeight + scrollY > d.scrollHeight - 420) scrollTo({ top: d.scrollHeight, behavior: 'smooth' }); };
+  async function type(el, text, id) {
+    el.textContent = '';
+    const tn = document.createTextNode(''), cur = document.createElement('span');
+    cur.className = 'cur'; cur.textContent = '█'; el.append(tn, cur);
+    let n = 0;
+    for (const ch of text) {
+      if (id !== run) return;
+      tn.data += ch; if (++n % 25 === 0) follow();
+      await sleep(fast || reduce ? 4 : /[.,;:!?]/.test(ch) ? 190 : 26);
+    }
+    cur.remove();
+  }
+
+  /* ---------- Secuencia de la carta ---------- */
+  async function play() {
+    const id = ++run, alive = () => id === run; fast = false;
+    $('#letter').hidden = false; scrollTo(0, 0);
+    $('#tree').innerHTML = tree(); await sleep(60); $('#tree').classList.add('on');
+    await sleep(900); if (!alive()) return;
+    await type($('#banner'), banner(), id);
+    for (const t of C.message) {
+      if (!alive()) return;
+      const p = document.createElement('p'); p.className = 'para'; $('#msg').appendChild(p); follow();
+      await type(p, t, id); await sleep(350);
+    }
+    if (!alive()) return;
+    $('#gift').hidden = false; follow();
+    await new Promise(r => { $('#btnGift').onclick = r; }); if (!alive()) return;
+    $('#btnGift').hidden = true;
+    const cp = $('#coupon'); cp.hidden = false;
+    const show = L => { cp.innerHTML = L.map(([t, hi]) => hi ? `<b>${esc(t)}</b>` : esc(t)).join('\n'); };
+    let L = couponLines(['>> ? ? ? ? ? <<']);
+    for (let n = 1; n <= L.length; n++) { show(L.slice(0, n)); await sleep(45); follow(); if (!alive()) return; }
+    await sleep(700);
+    const target = wrap(C.giftGame || C.giftSurprise, 24);
+    for (let f = 0; f <= 22; f++) {       // las letras se "descifran" hasta mostrar el nombre
+      const lines = target.map(l => [...l].map((ch, i) => ch === ' ' || i < f * l.length / 22 ? ch : '#%&*+=?'[Math.random() * 7 | 0]).join(''));
+      show(couponLines(lines.map(l => '>> ' + l + ' <<'))); await sleep(45); if (!alive()) return;
+    }
+    cp.classList.add('glow'); follow(); await sleep(900); if (!alive()) return;
+    $('#end').hidden = false; $('#btnExtra').hidden = !C.extra; follow();
+    await type($('#closeLine'), C.closingLine, id);
+    await type($('#sign'), '~ ' + C.myName + ' ~', id); follow();
+  }
+
+  /* ---------- Apertura del sobre ---------- */
+  let busy = false;
+  async function openEnv() {
+    if (busy) return; busy = true; $('#hint').style.opacity = 0;
+    for (let i = 1; i < frames.length; i++) { await sleep(560); envArt.textContent = frames[i]; }
+    await sleep(700); $('#intro').classList.add('out'); await sleep(700);
+    $('#intro').hidden = true; play();
+  }
+  $('#env').addEventListener('click', openEnv);
+  $('#env').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnv(); } });
+
+  /* ---------- Nota extra y repetir ---------- */
+  $('#btnExtra').onclick = () => {
+    const ex = $('#extra');
+    if (!ex.dataset.done) { ex.hidden = false; ex.dataset.done = 1; type(ex, C.extra, run); follow(); } else ex.hidden = !ex.hidden;
+  };
+  $('#btnReplay').onclick = () => {
+    run++; busy = false;
+    ['#tree', '#banner', '#msg', '#coupon', '#closeLine', '#sign', '#extra'].forEach(s => { $(s).textContent = ''; });
+    $('#tree').classList.remove('on'); $('#coupon').classList.remove('glow');
+    $('#extra').dataset.done = ''; ['#coupon', '#extra', '#gift', '#end', '#letter'].forEach(s => { $(s).hidden = true; });
+    $('#btnGift').hidden = false; envArt.textContent = frames[0]; $('#hint').style.opacity = '';
+    $('#intro').hidden = false; scrollTo(0, 0);
+    requestAnimationFrame(() => $('#intro').classList.remove('out'));
+  };
+})();
+</script>
+</body>
+</html>
