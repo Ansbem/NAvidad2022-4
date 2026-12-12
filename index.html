@@ -262,7 +262,7 @@ window.CARTA = {
   /* ---------- Apertura del sobre ---------- */
   let busy = false;
   async function openEnv() {
-    if (busy) return; busy = true; $('#hint').style.opacity = 0;
+    if (busy) return; busy = true;const m = document.getElementById('musica'); m.volume = 0.4; m.play().catch(() => {}); $('#hint').style.opacity = 0;
     for (let i = 1; i < frames.length; i++) { await sleep(560); envArt.textContent = frames[i]; }
     await sleep(700); $('#intro').classList.add('out'); await sleep(700);
     $('#intro').hidden = true; play();
